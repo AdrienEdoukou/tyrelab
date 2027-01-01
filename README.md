@@ -14,7 +14,7 @@ Start with **Too much steering**, then look **From below**:
 
 <img src="images/below.webp" alt="The tire seen from below. Most of the contact patch is red, which means it slides. Only the front edge still holds, in green.">
 
-Green dots hold the road, red ones slide. Steering more won't help any more. That's what drivers mean when they say a tire has let go.
+Green dots hold the road, red ones slide. Steering more barely helps now. That's what drivers mean when they say a tire has let go.
 
 ## What's calculated, and what isn't
 
@@ -22,20 +22,26 @@ Each time you move something, the contact between rubber and road is calculated 
 
 The tire's shape follows the 2026 rules: a 280/705-18 tire on a 463 mm rim, with the ring cover that every car must carry. The bending is drawn about three times larger than it is, so you can see it. The paint is mine.
 
+Forces are shown in kilograms: the weight that would press just as hard. Few people can picture a newton.
+
 The grip, temperature and downforce values are **illustrative**. They give believable trends, not the numbers of a real Formula 1 tire, which teams keep secret.
 
 Known weakness: with very little weight on it, this tire keeps gaining grip as you steer, where a real one would level off.
+
+## Privacy
+
+The page collects nothing and stores nothing. It loads its two typefaces from Google Fonts, so Google sees the address of whoever opens it. Remove the two `fonts` lines in `index.html` to avoid that. It then uses the typefaces of the computer.
 
 ## Checked
 
 The [tests](tests/physics.test.js) hold the model to what must stay true:
 
 - The road carries exactly the weight on the tire.
-- Going straight, nothing pushes sideways. Left and right are mirror images.
+- With the wheel upright, going straight pushes nothing sideways, and left and right are mirror images. Leaning the wheel adds a small push of its own, as on a real car.
 - The rubber never pushes harder than friction allows.
-- With the wings pressing, grip rises as you steer, peaks between 5 and 10 degrees, then drops.
+- Under a heavy load, 650 kg, grip rises as you steer, peaks between 5 and 10 degrees, then drops. Under a light one, it keeps creeping up.
 - More weight gives more grip, but less friction for each kilo.
-- Each tire works best near its own temperature, and the soft one grips most.
+- Each tire works best near its own temperature. The soft one has the most grip to give, but it bends more, so at small angles the hard one answers first.
 
 Run them with `node --test tests/*.test.js`.
 

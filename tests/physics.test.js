@@ -69,3 +69,14 @@ test('a tire in the air does nothing, and does not break anything', () => {
   assert.equal(result.contactArea, 0);
   for (const [name, value] of Object.entries(result)) if (typeof value === 'number') assert.ok(Number.isFinite(value), name);
 });
+
+test('the soft tire has more to give, the hard one answers first', () => {
+  assert.ok(grip({ compound: 'hard', slip: 3 }) > grip({ compound: 'soft', slip: 3 }));
+  assert.ok(tire({ compound: 'soft' }).capability > tire({ compound: 'hard' }).capability);
+});
+
+test('impossible values are refused instead of spreading', () => {
+  assert.throws(() => tire({ load: NaN }), /load/);
+  assert.throws(() => tire({ speed: Infinity }), /speed/);
+  assert.throws(() => solveTire(DEFAULTS, 4, 90, 0), /grid/);
+});

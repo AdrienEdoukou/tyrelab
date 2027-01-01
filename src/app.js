@@ -31,7 +31,7 @@
                     a}" max="${b}" step="any"></div>`)
               .join(
                   '')}</div><button class="btn line rs" data-t="lab_reset"></button><details><summary data-t="lab_real"></summary><p data-t="lab_real_d"></p></details></section>`),
-      h(`<section class="nums"><div class="n1"><h2 data-t="lab_push"></h2><p class="big"><b></b> kg</p><p class="rt"></p></div><div class="n2"><h2 data-t="lab_load"></h2><p class="big"><b></b> kg</p><div class="stk"><i class="c"></i><i class="a"></i></div><p class="sk"></p></div><figure><figcaption data-t="lab_curve"></figcaption><canvas class="cv" aria-hidden="true"></canvas></figure><figure><figcaption data-t="ty_p"></figcaption><canvas class="typ" aria-hidden="true"></canvas><p class="ar"></p></figure></section>`));
+      h(`<section class="nums"><div class="n1"><h2 data-t="lab_push"></h2><p class="big"><b></b> kg</p><p class="rt"></p></div><div class="n2"><h2 data-t="lab_load"></h2><p class="big"><b></b> kg</p><div class="stk"><i class="c"></i><i class="a"></i></div><p class="sk"></p></div><figure><figcaption data-t="lab_curve"></figcaption><canvas class="cv" aria-hidden="true"></canvas><p class="sr"></p></figure><figure><figcaption data-t="ty_p"></figcaption><canvas class="typ" aria-hidden="true"></canvas><p class="ar"></p></figure></section>`));
   S.start();
   words(main);
   const q = s => main.querySelector(s), rs = [...main.querySelectorAll('input')], pc = q('.typ'), gc = q('.cv');
@@ -78,6 +78,11 @@
         return a
       })
     }
+    // The same curves, in words, for someone who cannot see them.
+    q('.sr').textContent = C.map((m, i) => {
+      const top = Math.max(...curves[i]);
+      return t('lab_peak', {tire: t('ty_' + m), force: num(Math.round(top / 9.81)), angle: curves[i].indexOf(top)})
+    }).join(' ');
     const mx = Math.max(2500, ...curves.flat()) * 1.1, X = s => 12 + s / 16 * (w - 52),
           Y = f => H - 10 - f / mx * (H - 18);
     g.setTransform(d, 0, 0, d, 0, 0);

@@ -42,13 +42,16 @@ const Physics = (() => {
   };
   const getCompounds = () => COMPOUNDS;
   function demandedG(p) {
-    return p.demandMode === 'radius' ? (p.speed / 3.6) ** 2 / (Math.max(1, p.radius) * 9.80665) : p.g;
+    return p.demandMode === 'radius' ? (Math.max(0, p.speed) / 3.6) ** 2 / (Math.max(1, p.radius) * 9.80665) : p.g;
   }
   /**
    * Brush pressure-grid integral, calibrated ONLY for illustrative shape and continuity.
    * Each element: p = local normal stress, tau=road-on-tyre lateral shear stress.
    */
   function solveTire(p, alphaDeg = p.slip, temp = p.temperature, nx = 26, nz = 16) {
+    for (const [name, value] of Object.entries({load: p.load, speed: p.speed, camber: p.camber, pressure: p.pressure, slip: alphaDeg, temperature: temp}))
+      if (!Number.isFinite(value)) throw new RangeError(`${name} must be a number`);
+    if (!(Number.isInteger(nx) && Number.isInteger(nz) && nx > 0 && nz > 0)) throw new RangeError('the grid needs whole numbers above 0');
     const Fz = Math.max(0, p.load) * 1000;
     const compound = COMPOUNDS[p.compound] || COMPOUNDS.medium;
     const speed = Math.max(0, p.speed) / 3.6;

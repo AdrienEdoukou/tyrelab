@@ -412,14 +412,17 @@ void main(){vec3 c;float al=1.;vec3 v=normalize(eye-W),L=normalize(vec3(.5,.82,-
     };
     me.orbit = (dx, dy) => {
       ty += dx;
-      tp = clamp(tp + dy, -.75, .9)
+      tp = clamp(tp + dy, -.75, .9);
+      dirty = true
     };
     me.look = k => {
       me.view = k;
-      ty = tp = 0
+      ty = tp = 0;
+      dirty = true
     };
     S.loop((n, dt) => {
-      if (!seen || !cv.width || S.skip) return;
+      // Without WebGL there is no wheel to draw, but the numbers and the curves still work.
+      if (W && (!seen || !cv.width)) return;
       const k = S.calm ? 1 : 1 - Math.exp(-dt * 9);
       for (const p of ['slip', 'df', 'speed', 'temp', 'camber', 'pressure']) {
         if (v[p] == null) continue;
@@ -451,7 +454,11 @@ void main(){vec3 c;float al=1.;vec3 v=normalize(eye-W),L=normalize(vec3(.5,.82,-
       eye = eye.map((x, i) => x + (A[0][i] - x) * ke);
       at = at.map((x, i) => x + (A[1][i] - x) * ke);
       sl += (st.slidingFraction - sl) * k;
-      if (!W || S.calm && !dirty && !fresh) return;
+      if (!W) {
+        fresh = false;
+        return
+      }
+      if (S.calm && !dirty && !fresh) return;
       if (!S.calm) {
         const w = opt.spin ?? clamp(cur.speed / 95, 0, 3.2);
         roll = (roll - dt * w + TAU * 9) % TAU;
